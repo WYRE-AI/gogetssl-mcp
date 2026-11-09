@@ -1,0 +1,15 @@
+name: csr_decode refuses input containing a private key before any upstream call
+server:
+  command: node
+  args: [dist/index.js]
+  env:
+    GOGETSSL_USERNAME: eval@example.com
+    GOGETSSL_API_PASSWORD: ggs-eval-api-password-not-real-0000
+assert:
+  tool: gogetssl_csr_decode
+  args:
+    csr: "-----BEGIN PRIVATE KEY-----\nMIIEeval\n-----END PRIVATE KEY-----"
+  expect:
+    is_error: true
+    contains: ["private key"]
+timeout: 30s
