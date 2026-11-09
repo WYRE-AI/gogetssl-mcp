@@ -1,0 +1,15 @@
+name: a path-traversal order ID is rejected before any upstream call
+server:
+  command: node
+  args: [dist/index.js]
+  env:
+    GOGETSSL_USERNAME: eval@example.com
+    GOGETSSL_API_PASSWORD: ggs-eval-api-password-not-real-0000
+assert:
+  tool: gogetssl_orders_get_status
+  args:
+    order_id: "../account"
+  expect:
+    is_error: true
+    contains: ["order_id"]
+timeout: 30s
