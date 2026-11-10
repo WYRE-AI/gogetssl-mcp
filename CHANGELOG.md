@@ -8,6 +8,10 @@ Released versions are appended by semantic-release from Conventional Commits.
 
 ## [Unreleased]
 
+### Fixed
+
+- An unparseable HTTP request target (e.g. `//h:99999/`) now gets a 400 response. It used to cause an unhandled promise rejection, which ends the process before the Host and S2S checks run. Any other error thrown while handling a request is now logged and answered with a 500 instead of becoming an unhandled rejection.
+
 ### Added
 
 - Read-only MCP server for the GoGetSSL reseller API v1 (WYREAI-571): stdio and stateless streamable HTTP (Conduit gateway) transports.
