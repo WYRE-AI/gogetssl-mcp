@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto';
-import type { Server } from 'node:http';
+import { request as httpRequest, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetAuthKeyCache } from '../auth.js';
@@ -190,6 +190,20 @@ describe('HTTP transport', () => {
       (err: Error & { cause?: { code?: string } }) => err.cause?.code,
     );
     expect([413, 'EPIPE', 'ECONNRESET']).toContain(outcome);
+  });
+
+  it.each(['//h:99999/', '//[::1/mcp', 'http://%zz/'])('answers 400 (and keeps serving) for the unparseable request target %j', async (target) => {
+    const port = await listen();
+    const status = await new Promise<number | undefined>((resolve, reject) => {
+      const req = httpRequest({ host: '127.0.0.1', port, method: 'POST', path: target, headers: { 'x-gateway-s2s': mint(FAKE_S2S_SECRET) } }, (res) => {
+        res.resume();
+        resolve(res.statusCode);
+      });
+      req.on('error', reject);
+      req.end('{}');
+    });
+    expect(status).toBe(400);
+    expect((await realFetch(`http://127.0.0.1:${port}/health`)).status).toBe(200);
   });
 
   it('rejects non-POST methods', async () => {
