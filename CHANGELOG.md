@@ -32,3 +32,8 @@ Released versions are appended by semantic-release from Conventional Commits.
 - The API password and auth key are redacted from tool output, errors, and logs (exact match for the values in scope and in env, plus `auth_key=`/`pass=` by shape).
 - `gogetssl_orders_get_status` drops personal admin/tech contact fields. `gogetssl_csr_decode` refuses input containing a private key.
 - HTTP preserves the fleet contract: `X-Gateway-S2S` verification, fail-closed `CONDUIT_S2S_SECRET` (32+ characters, no placeholders), `X-Conduit-Tool-Tiers` can only narrow the tool set (empty header = zero tools), 1 MiB request cap, 4 MiB upstream cap.
+
+### Changed
+
+- Release images are now signed with cosign keyless signing (Sigstore, GitHub OIDC), by digest. The release workflow pin moves to `WYRE-AI/reusable-workflows@4c8ca03`, and the caller grants `actions: read` where it was missing. See "Verifying the image" in the README.
+
