@@ -23,6 +23,8 @@ Released versions are appended by semantic-release from Conventional Commits.
 
 ### Security
 
+
+- Bump vite to 7.3.8 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
 - Fixed upstream host `https://my.gogetssl.com/api`; no base-URL setting, header, or field exists. The built URL is checked to stay on that origin and path.
 - No ordering, renewal, reissue, cancel, validation-change, resend, CAA recheck, or CSR-generation method is exposed.
 - Path IDs are validated (no empty, `.`, `..`, `/`, `\`, encoded separators, or control characters) and percent-encoded. Redirects are never followed.
